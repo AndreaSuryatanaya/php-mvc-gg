@@ -1,0 +1,19 @@
+{
+    "name": "learn/php-mvc",
+    "description": "belajar php-mvc",
+    "type": "project",
+    "autoload": {
+        "psr-4": {
+            "App\\": "src/app/"
+        }
+    },
+    "authors": [
+        {
+            "name": "AndreaSuryatanaya",
+            "email": "andreasemut@gmail.com"
+        }
+    ],
+    "require": {
+        "php": ">=8"
+    }
+}
