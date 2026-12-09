@@ -10,9 +10,14 @@ class Router
    // static method
    // callable = bisa di panggil , function
    // void = tidak mengembalikan apapun
-   public static function add(string $path, string $controller, string $function): void
+   public static function add(string $method, string $path, string $controller, string $function): void
    {
-      self::$routes[] = ['path' => $path, 'controller' => $controller, 'function' => $function];
+      self::$routes[] = [
+         'method' => $method,
+         'path' => $path,
+         'controller' => $controller,
+         'function' => $function
+      ];
    }
 
    public static function run(): void
@@ -27,11 +32,12 @@ class Router
 
       // penjagaan ++ supaya input aman
       $path = $path ?: '/';
+      $method = $_SERVER['REQUEST_METHOD'];
 
 
       // cari path nya di index
       foreach (self::$routes as $route) {
-         if ($route['path'] === $path) {
+         if ($route['path'] === $path && $route['method'] === $method) {
             $controller = new $route['controller'];
             $function = $route['function'];
             $controller->$function();

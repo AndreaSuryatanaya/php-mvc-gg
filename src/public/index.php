@@ -11,8 +11,8 @@ require_once __DIR__ . '/../../vendor/autoload.php';
 // echo "<pre>";
 
 // Daftarin
-Router::add('/', 'App\Controller\HomeController', 'index');
-Router::add('/about', 'App\Controller\HomeController', 'about');
+Router::add('GET', '/', 'App\Controller\HomeController', 'index');
+Router::add('GET', '/about', 'App\Controller\HomeController', 'about');
 
 
 // Running
