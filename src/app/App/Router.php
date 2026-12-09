@@ -37,15 +37,24 @@ class Router
 
       // cari path nya di index
       foreach (self::$routes as $route) {
-         if ($route['path'] === $path && $route['method'] === $method) {
+         $pattern = self::buildPattern($route['path']);
+
+         if (preg_match($pattern, $path, $matches) && $method == $route['method']) {
             $controller = new $route['controller'];
-            $function = $route['function'];
-            $controller->$function();
+
+            array_shift($matches);
+            call_user_func_array([$controller, $route['function']], $matches);
             return;
          }
       }
 
       http_response_code(404);
       echo 'CONTROLLER NOT FOUND';
+   }
+
+
+   private static function buildPattern(string $path): string
+   {
+      return '#^' . preg_replace('#\{[^}]+\}#', '([^/]+)', $path) . '$#';
    }
 }

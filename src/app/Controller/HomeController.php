@@ -9,8 +9,15 @@ class HomeController
       echo 'HomeController.index()';
    }
 
-   function about(): void
+   public function about()
    {
-      echo 'Author : Andrea';
+      echo "Autho: Andrea";
+   }
+
+   public function aboutWithID(string $id): void
+   {
+      echo "Author : Andrea";
+      echo "<br>";
+      echo "ID : " . $id;
    }
 }
